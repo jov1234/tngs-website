@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The North Green School</title>
+  <!-- Google Fonts and Favicon -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="./assets/images/logo.png" type="image/x-icon">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Outfit', 'Inter', Arial, sans-serif;
+      background: #3e9276ff;
+      color: #1e3a2f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      background: #e6f9ee;
+      box-shadow: 0 2px 12px rgba(30, 58, 47, 0.06);
+      padding: 0;
+    }
+    .container.header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 24px;
+    }
+    .mobileHeaderLogo,
+    .desktopHeaderLogo {
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      border: 2px solid #b7e4c7;
+      aspect-ratio: 1/1;
+      width: 56px;
+      height: 56px;
+      /* Ensures the image is a perfect circle on all screens */
+      display: block;
+    }
+    .mobileHeaderLogo {
+      width: 48px;
+      height: 48px;
+    }
+    .mobileHeaderBtn {
+      background: #1e7c54;
+      border: none;
+      border-radius: 8px;
+      margin-left: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+    .mobileHeaderBtn a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .mobileHeaderBtn:hover {
+      background: #145c3c;
+    }
+    @media (max-width: 700px) {
+      .container.header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 8px;
+      }
+      .mobileHeaderLogo { display: block; }
+      .desktopHeaderLogo { display: none; }
+    }
+
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      background: linear-gradient(90deg, #e6f9ee 0%, #b7e4c7 100%);
+      box-shadow: 0 2px 8px rgba(34, 122, 75, 0.07);
+      border-radius: 0 0 18px 18px;
+      margin-bottom: 20px;
+      gap: 0;
+      overflow: auto;
+    }
+    .tablink {
+      background-color: transparent;
+      color: #1e7c54;
+      border: none;
+      cursor: pointer;
+      padding: 18px 32px;
+      font-size: 1.1rem;
+      font-family: inherit;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: background 0.3s, color 0.3s;
+      border-bottom: 3px solid transparent;
+      outline: none;
+    }
+    .tablink.active-tab, .tablink:hover {
+      background: #1e7c54;
+      color: #fff;
+      border-bottom: 3px solid #b7e4c7;
+    }
+    @media (max-width: 700px) {
+      .tab-bar {
+        flex-direction: column;
+        border-radius: 0 0 12px 12px;
+      }
+      .tablink {
+        width: 100%;
+        text-align: left;
+        padding: 14px 18px;
+      }
+    }
+
+    .tabcontent {
+      display: none;
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+      pointer-events: none;
+      transition:
+        opacity 0.5s cubic-bezier(.4,0,.2,1),
+        transform 0.5s cubic-bezier(.4,0,.2,1);
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(34, 122, 75, 0.06);
+      padding: 48px 24px 32px;
+    }
+    .tabcontent.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .mainTitle {
+      font-size: 3.2rem;
+      color: #1e3a2f;
+      margin-bottom: 18px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-family: 'Outfit', Arial, sans-serif;
+      text-shadow: 0 2px 12px #b7e4c7;
+    }
+    .welcomeMsg {
+      color: #1e7c54;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+    .heroBtn {
+      margin-top: 24px;
+      background: #1e7c54;
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(30, 58, 47, 0.08);
+      transition: background 0.2s;
+    }
+    .heroBtn img {
+      height: 22px;
+      width: 22px;
+    }
+    .heroBtn:hover {
+      background: #145c3c;
+    }
+
+    .contactCards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin: 48px 0 32px 0;
+    }
+    .contact_card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(30, 58, 47, 0.07);
+      padding: 28px 32px;
+      min-width: 240px;
+      max-width: 320px;
+      flex: 1 1 260px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact_card h3 {
+      color: #1e7c54;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .contact_card p {
+      margin: 6px 0;
+      color: #1e3a2f;
+      font-size: 1rem;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+    .contact_card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 6px 24px rgba(30, 58, 47, 0.13);
+    }
+
+    .footer {
+      margin-top: 48px;
+      padding: 32px 0 12px 0;
+      text-align: center;
+      background: #e6f9ee;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -2px 12px rgba(30, 58, 47, 0.04);
+    }
+    .keep_on_moving_image {
+      height: 48px;
+      margin-bottom: 18px;
+    }
+    .socialMedia {
+      margin: 16px 0 10px 0;
+    }
+    .socialIcon {
+      height: 32px;
+      width: 32px;
+      margin: 0 8px;
+      vertical-align: middle;
+      transition: transform 0.2s;
+    }
+    .socialIcon:hover {
+      transform: scale(1.15) rotate(-8deg);
+    }
+    .copyright {
+      color: #1e3a2f;
+      font-size: 0.98rem;
+      margin-top: 10px;
+      opacity: 0.7;
+    }
+    /* New: Gallery styles */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin: 32px 0;
+    }
+    .gallery img {
+      width: 220px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(30,58,47,0.08);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .gallery img:hover {
+      transform: scale(1.07);
+      box-shadow: 0 6px 24px rgba(30,58,47,0.13);
+    }
+    /* Lightbox overlay */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.active {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 12px;
+      box-shadow: 0 4px 32px #000a;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 32px;
+      right: 48px;
+      color: #fff;
+      font-size: 2.5rem;
+      cursor: pointer;
+      z-index: 10001;
+      background: none;
+      border: none;
+    }
+    @media (max-width: 900px) {
+      .contactCards {
+        flex-direction: column;
+        align-items: center;
+      }
+      .contact_card {
+        width: 90%;
+        min-width: unset;
+        max-width: unset;
+      }
+      .gallery img {
+        width: 95vw;
+        height: 180px;
+      }
+    }
+    @media (max-width: 600px) {
+      .tabcontent {
+        padding: 24px 6px 18px;
+        border-radius: 10px;
+      }
+      .mainTitle {
+        font-size: 2rem;
+      }
+      .footer {
+        border-radius: 12px 12px 0 0;
+        padding: 18px 0 8px 0;
+      }
+      .gallery img {
+        width: 98vw;
+        height: 120px;
+      }
+      .lightbox-close {
+        top: 12px;
+        right: 18px;
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container header">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.g8CWloo8UFbj5uqcF91obAAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="The North Green Logo" class="mobileHeaderLogo desktopHeaderLogo">
+      <button class="mobileHeaderBtn">
+        <a href="https://portal.northgreen.ac.ug/" target="_blank">
+          PARENT LOGIN
+        </a>
+      </button>
+      <button class="mobileHeaderBtn">
+        <a href="Online Enrollment Form.html" target="_blank">Online Enrolment</a>
+      </button>
+    </div>
+  </nav>
+  <div class="tab-bar">
+    <button class="tablink active-tab" onclick="openTab(event, 'home')" id="defaultOpen">Home</button>
+    <button class="tablink" onclick="openTab(event, 'contacts')">Contacts</button>
+    <button class="tablink" onclick="openTab(event, 'gallery')">Gallery</button>
+    <button class="tablink" onclick="openTab(event, 'about')">About</button>
+  </div>
+  <div id="home" class="tabcontent active">
+    <div class="container hero" style="box-shadow:none;background:transparent;padding:0;">
+      <p class="welcomeMsg">HELLO, OUR BEAUTIFUL WEBSITE IS</p>
+      <h1 class="mainTitle">COMING SOON!</h1>
+      <button class="heroBtn" onclick="window.location.href='mailto:info@northgreen.ac.ug'">
+        GET IN TOUCH DIRECTLY
+      </button>
+    </div>
+    <div style="margin-top:40px;text-align:center;">
+      <h2 style="color:#1e7c54;">Quick Links</h2>
+      <a href="https://portal.northgreen.ac.ug/" class="heroBtn" style="margin:8px 8px 0 0;">Parent Portal</a>
+      <a href="Online Enrollment Form.html" class="heroBtn" style="margin:8px 0 0 0;">Online Enrolment</a>
+    </div>
+  </div>
+  <div id="contacts" class="tabcontent">
+    <div class="container contactCards">
+      <div class="contact_card">
+        <h3>KINDERGARTEN</h3>
+        <p>+256 775660760</p>
+        <p>info@northgreen.ac.ug</p>
+        <p>Plot 3B, Kindergarten Close, Ntinda</p>
+      </div>
+      <div class="contact_card">
+        <h3>PRIMARY SCHOOL</h3>
+        <p>+256 775660760</p>
+        <p>info@northgreen.ac.ug</p>
+        <p>Plot 102, Old Kiira Road, Ntinda</p>
+      </div>
+      <div class="contact_card">
+        <h3>SECONDARY SCHOOL</h3>
+        <p>+256 775660760</p>
+        <p>info@northgreen.ac.ug</p>
+        <p>Plot 39, Kigobe Road, Ntinda</p>
+      </div>
+    </div>
+    <div style="margin:40px auto;max-width:500px;">
+      <h2 style="color:#1e7c54;text-align:center;">Contact Us</h2>
+      <form id="contactForm" style="display:flex;flex-direction:column;gap:14px;">
+        <input type="text" name="name" placeholder="Your Name" required style="padding:10px;border-radius:8px;border:1px solid #b7e4c7;">
+        <input type="email" name="email" placeholder="Your Email" required style="padding:10px;border-radius:8px;border:1px solid #b7e4c7;">
+        <textarea name="message" placeholder="Your Message" rows="4" required style="padding:10px;border-radius:8px;border:1px solid #b7e4c7;"></textarea>
+        <button type="submit" class="heroBtn" style="width:fit-content;">Send Message</button>
+        <p id="formMsg" style="color:#1e7c54;font-weight:600;display:none;">Thank you! We'll get back to you soon.</p>
+      </form>
+    </div>
+  </div>
+  <div id="gallery" class="tabcontent">
+    <div class="container">
+      <h2 style="color:#1e7c54;text-align:center;">School Gallery</h2>
+      <div class="gallery">
+        <img src="./assets/images/gallery1.jpg" alt="School Event 1">
+        <img src="./assets/images/gallery2.jpg" alt="School Event 2">
+        <img src="./assets/images/gallery3.jpg" alt="School Event 3">
+        <img src="./assets/images/gallery4.jpg" alt="School Event 4">
+        <img src="https://media.istockphoto.com/id/1409722748/photo/students-raising-hands-while-teacher-asking-them-questions-in-classroom.jpg?s=1024x1024&w=is&k=20&c=O8LmEkgurXoSDDC3BBqbGVODioeTuzHr5nRyt8p8io8=" alt="School Event 5">
+        <img src="https://cdn.pixabay.com/photo/2022/02/22/15/15/girl-7029035_1280.jpg" alt="Girl Smiling Outdoors">
+        <img src="https://media.istockphoto.com/id/1400646644/photo/girl-sitting-on-the-high-school-stairs-studing-with-laptop.jpg?s=1024x1024&w=is&k=20&c=sziJkGCBtkQ--y6Ngt_PAl4eJt2axpaalBX1Xn-lpLg=" alt="Girl Studying on Stairs with Laptop">
+      </div>
+    </div>
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+      <img src="" alt="Gallery Large" id="lightbox-img">
+    </div>
+  </div>
+  <div id="about" class="tabcontent">
+    <div class="container" style="text-align:center;">
+      <h2 style="color:#1e7c54;">About The North Green School</h2>
+      <p>
+        The North Green School is committed to providing quality education in a nurturing environment.<br>
+        Our campuses in Ntinda offer Kindergarten, Primary, and Secondary education.<br>
+        <strong>Contact us</strong> for more information or visit us at any of our locations.
+      </p>
+      <div style="margin:32px auto;max-width:700px;text-align:left;">
+        <h3 style="color:#1e7c54;">Our Vision</h3>
+        <p>To nurture lifelong learners and responsible citizens through holistic education.</p>
+        <h3 style="color:#1e7c54;">Our Mission</h3>
+        <p>To provide a safe, inclusive, and innovative learning environment for every child.</p>
+        <h3 style="color:#1e7c54;">Why Choose Us?</h3>
+        <ul>
+          <li>Experienced and caring teachers</li>
+          <li>Modern facilities and resources</li>
+          <li>Vibrant co-curricular activities</li>
+          <li>Strong community and parent engagement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="container footer">
+    <div style="font-size:1.3rem;color:#1e7c54;font-weight:700;margin-bottom:18px;">
+      Keep on moving
+    </div>
+    <div class="socialMedia">
+      <a href="https://x.com/NorthGreenUG?t=d0dtbZfDcgAGyxgjVVUCAw&s=08" target="_blank"><img src="./assets/images/x.svg" alt="X Logo" class="socialIcon"></a>
+      <a href="https://www.instagram.com/northgreen_tngs?igsh=MXBkcWZweDh3NGhpbQ==" target="_blank"><img src="./assets/images/instagram.svg" alt="Instagram Logo" class="socialIcon"></a>
+      <a href="https://www.facebook.com/TheNorthGreenSchool?mibextid=ZbWKwL" target="_blank"><img src="./assets/images/facebook.svg" alt="Facebook Logo" class="socialIcon"></a>
+    </div>
+    <p class="copyright">© 2025 Copyright - The North Green School</p>
+  </div>
+  <script>
+    // Tab logic
+    function openTab(evt, tabName) {
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tabcontent");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+      }
+      tablinks = document.getElementsByClassName("tablink");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].classList.remove("active-tab");
+      }
+      document.getElementById(tabName).classList.add("active");
+      evt.currentTarget.classList.add("active-tab");
+    }
+    document.addEventListener("DOMContentLoaded", function() {
+      document.getElementById("defaultOpen").click();
+    });
+
+    // Gallery lightbox
+    const galleryImgs = document.querySelectorAll('.gallery img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    galleryImgs.forEach(img => {
+      img.addEventListener('click', function() {
+        lightboxImg.src = this.src;
+        lightbox.classList.add('active');
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightboxImg.src = '';
+    }
+    lightbox && lightbox.addEventListener('click', function(e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Contact form (demo only)
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('formMsg').style.display = 'block';
+        contactForm.reset();
+        setTimeout(() => {
+          document.getElementById('formMsg').style.display = 'none';
+        }, 3000);
+      });
+    }
+  </script>
+</body>
+</html>
